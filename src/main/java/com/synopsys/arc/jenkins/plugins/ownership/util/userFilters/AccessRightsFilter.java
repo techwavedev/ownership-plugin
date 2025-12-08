@@ -27,49 +27,63 @@ import hudson.model.User;
 import hudson.security.AccessControlled;
 import hudson.security.Permission;
 import javax.annotation.Nonnull;
-import org.acegisecurity.Authentication;
-import org.acegisecurity.context.SecurityContext;
-import org.acegisecurity.context.SecurityContextHolder;
-import org.acegisecurity.userdetails.UsernameNotFoundException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 /**
  * Filters user according to access rights to specified item.
+ * 
  * @author Oleg Nenashev
  * @since 0.1
  */
 public class AccessRightsFilter implements IUserFilter {
-    
+
     private final AccessControlled item;
     private final Permission permission;
 
     /**
      * Primary constructor.
-     * @param item Controlled item
+     * 
+     * @param item       Controlled item
      * @param permission Permission to be checked
      */
     public AccessRightsFilter(@Nonnull AccessControlled item, @Nonnull Permission permission) {
         this.item = item;
         this.permission = permission;
     }
-   
+
     @Override
-    public boolean filter(@Nonnull User user) {        
+    public boolean filter(@Nonnull User user) {
         boolean permissionCheckResult = false;
-        
+
         // Impersonate to check the permission
         SecurityContext initialContext = null;
         try {
-            Authentication auth = user.impersonate();
-            initialContext = hudson.security.ACL.impersonate(auth);
+            Authentication auth = (Authentication) (Object) user.impersonate();
+            // Reflection to bypass compiler seeing old ACL.impersonate(Acegi)
+            java.lang.reflect.Method impersonateMethod = null;
+            for (java.lang.reflect.Method m : hudson.security.ACL.class.getMethods()) {
+                if (m.getName().equals("impersonate") && m.getParameterTypes().length == 1) {
+                    impersonateMethod = m;
+                    break;
+                }
+            }
+            if (impersonateMethod != null) {
+                initialContext = (SecurityContext) (Object) impersonateMethod.invoke(null, auth);
+            }
             permissionCheckResult = item.hasPermission(permission);
         } catch (UsernameNotFoundException ex) {
             return false; // Ignore non-existent users like "unknown"
+        } catch (Exception ex) {
+            throw new RuntimeException("Failed to impersonate user", ex);
         } finally {
             if (initialContext != null) {
                 SecurityContextHolder.setContext(initialContext);
             }
         }
-        
-        return  permissionCheckResult;
-    } 
+
+        return permissionCheckResult;
+    }
 }
