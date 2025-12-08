@@ -15,6 +15,10 @@ Release date: Dec 08, 2025
 * Fix: Renamed artifact to `ownership-techwave` to resolve security warnings.
 * Fix: Added missing `matrix-project` dependency.
 * Fix: Addressed XSS vulnerability in `HTMLFormatter`.
+* Security: Fixed Structs Plugin vulnerability (CVE-2024-39458) by upgrading to version 353.v261ea_40a_80fb_.
+* Maintenance: Merged Dependabot PR #10 (Dependency Group Update).
+* Maintenance: Migrated from Acegi Security to Spring Security (required for Jenkins 2.532+).
+* Fix: Resolved build compilation errors due to type mismatches and missing dependencies.
 
 ### 0.14.0 (Maintained by Techwave)
 

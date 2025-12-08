@@ -62,5 +62,5 @@ The plugin also contributes extension points, which can be used by other plugins
 
 # Changelog
 
-See [GitHub releases](https://github.com/jenkinsci/ownership-plugin/releases) for recent releases.
-Changelog for 0.12.1 and older versions is available [here](CHANGELOG.md).
+See [GitHub releases](https://github.com/techwavedev/ownership-plugin/releases) for recent releases.
+Full changelog is available [here](CHANGELOG.md).
