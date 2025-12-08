@@ -1,0 +1,144 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/opt/homebrew/Cellar/maven/3.9.11/libexec/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] Artifact org.jenkins-ci.tools:maven-hpi-plugin:pom:3.57 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.jenkins-ci.tools:maven-hpi-plugin:pom:3.57 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[WARNING] The POM for org.jenkins-ci.tools:maven-hpi-plugin:jar:3.57 is missing, no dependency information available
+[INFO] Artifact org.jenkins-ci.tools:maven-hpi-plugin:jar:3.57 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] Artifact org.jenkins-ci.tools:maven-hpi-plugin:jar:3.57 is present in the local repository, but cached from a remote repository ID that is unavailable in current build context, verifying that is downloadable from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[WARNING] Failed to build parent project for com.synopsys.jenkinsci:ownership:hpi:0.13.1
+[INFO] 
+[INFO] ------------------< com.synopsys.jenkinsci:ownership >------------------
+[INFO] Building Job and Node ownership plugin 0.13.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ hpi ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ ownership ---
+[INFO] Deleting /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/target
+[INFO] 
+[INFO] --- hpi:3.57:validate (default-validate) @ ownership ---
+[INFO] Created marker file /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/target/java-level/17
+[WARNING] <connection>scm:git:git://github.com/jenkinsci/${project.artifactId}-plugin.git</connection> is invalid because git:// URLs are deprecated. Replace it with <connection>scm:git:https://github.com/jenkinsci/${project.artifactId}-plugin.git</connection>. In the future this warning will be changed to an error and will break the build.
+[WARNING] <developerConnection>scm:git:ssh://git@github.com/jenkinsci/${project.artifactId}-plugin.git</developerConnection> is invalid because ssh:// URLs do not work well with PCT. Replace it with <developerConnection>scm:git:git@github.com:jenkinsci/${project.artifactId}-plugin.git</developerConnection>. In the future this warning will be changed to an error and will break the build.
+[INFO] 
+[INFO] --- hpi:3.57:validate-hpi (default-validate-hpi) @ ownership ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (display-info) @ ownership ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[WARNING] Unknown bytecodeVersion for com.fasterxml.jackson.core:jackson-core:jar:2.18.3:compile : META-INF/versions/22/com/fasterxml/jackson/core/internal/shaded/fdp/v2_18_3/FastDoubleSwar.class: got null class-file-version
+[WARNING] Unknown bytecodeVersion for com.fasterxml.jackson.core:jackson-core:jar:2.18.3:compile : META-INF/versions/22/com/fasterxml/jackson/core/internal/shaded/fdp/v2_18_3/FastIntegerMath.class: got null class-file-version
+[INFO] Rule 2: org.codehaus.mojo.extraenforcer.dependencies.EnforceBytecodeVersion passed
+[INFO] Rule 3: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] Rule 4: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (no-snapshots-in-release) @ ownership ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireReleaseDeps passed
+[INFO] 
+[INFO] --- localizer:1.31:generate (default) @ ownership ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ ownership ---
+[INFO] Copying 82 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ ownership ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 83 source files with javac [debug parameters release 17] to target/classes
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.OwnershipPluginConfiguration.DESCRIPTOR indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.extensions.item_ownership_policy.AssignCreatorPolicy.DescriptorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.extensions.item_ownership_policy.DropOwnershipPolicy.DescriptorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.jobs.JobOwnerColumn.DescriptorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.jobs.JobOwnerHelper.LocatorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.jobs.JobOwnerJobProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.jobs.OwnershipActionFactory indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.jobs.OwnershipItemListener indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.jobs.OwnershipJobFilter.DescriptorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.nodes.ComputerOwnerHelper.LocatorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.nodes.NodeOwnerHelper.LocatorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.nodes.NodeOwnerPropertyHelper.LocatorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.nodes.OwnerNodeProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.nodes.OwnershipActionFactory indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.nodes.OwnershipNodeMonitor.DESCRIPTOR indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.security.authorizeproject.OwnershipAuthorizeProjectStrategy.DescriptorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.security.itemspecific.ItemSpecificSecurity.ItemSpecificDescriptor indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.security.jobrestrictions.OwnersListJobRestriction.DescriptorImpl indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.security.rolestrategy.CoOwnerRoleMacro indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.security.rolestrategy.CoOwnerRoleMacroNoSid indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.security.rolestrategy.ItemSpecificRoleMacro indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.security.rolestrategy.ItemSpecificRoleMacroWithUserID indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.security.rolestrategy.NoOwnerRoleMacro indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.security.rolestrategy.OwnerRoleMacro indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.security.rolestrategy.OwnerRoleMacroNoSid indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.util.ui.UserSelector.DESCRIPTOR indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.wrappers.OwnershipBuildWrapper.DESCRIPTOR indexed under hudson.Extension
+[INFO] com.synopsys.arc.jenkins.plugins.ownership.wrappers.OwnershipTokenMacro indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.config.DisplayOptions.DESCRIPTOR indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.config.InheritanceOptions.DESCRIPTOR indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.config.PreserveOwnershipPolicy.DescriptorImpl indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.integrations.rolestrategy.macros.CurrentUserIsOwnerMacro indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.integrations.rolestrategy.macros.CurrentUserIsPrimaryOwnerMacro indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.integrations.securityinspector.PermissionsForOwnerReportBuilder indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.model.folders.FolderItemListener indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.model.folders.FolderOwnershipActionFactory indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.model.folders.FolderOwnershipHelper.LocatorImpl indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.model.folders.FolderOwnershipProperty.DescriptorImpl indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.model.runs.OwnershipRunListener indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.model.runs.RunOwnershipHelper.LocatorImpl indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.model.workflow.OwnershipGlobalVariable indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.model.workflow.OwnershipGlobalVariable.MiscWhitelist indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.util.environment.EnvSetupOptions.DESCRIPTOR indexed under hudson.Extension
+[INFO] org.jenkinsci.plugins.ownership.util.mail.MailOptions.DESCRIPTOR indexed under hudson.Extension
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/OwnershipPluginConfiguration.java:[68,12] Generating com/synopsys/arc/jenkins/plugins/ownership/OwnershipPluginConfiguration.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/extensions/item_ownership_policy/AssignCreatorPolicy.java:[44,12] Generating com/synopsys/arc/jenkins/plugins/ownership/extensions/item_ownership_policy/AssignCreatorPolicy.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/extensions/item_ownership_policy/DropOwnershipPolicy.java:[43,12] Generating com/synopsys/arc/jenkins/plugins/ownership/extensions/item_ownership_policy/DropOwnershipPolicy.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/jobs/JobOwnerColumn.java:[47,12] Generating com/synopsys/arc/jenkins/plugins/ownership/jobs/JobOwnerColumn.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/jobs/JobOwnerJobProperty.java:[77,12] Generating com/synopsys/arc/jenkins/plugins/ownership/jobs/JobOwnerJobProperty.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/jobs/OwnershipJobFilter.java:[89,12] Generating com/synopsys/arc/jenkins/plugins/ownership/jobs/OwnershipJobFilter.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/nodes/NodeOwnerWrapper.java:[43,12] Generating com/synopsys/arc/jenkins/plugins/ownership/nodes/NodeOwnerWrapper.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/nodes/OwnerNodeProperty.java:[61,12] Generating com/synopsys/arc/jenkins/plugins/ownership/nodes/OwnerNodeProperty.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/security/authorizeproject/OwnershipAuthorizeProjectStrategy.java:[51,12] Generating com/synopsys/arc/jenkins/plugins/ownership/security/authorizeproject/OwnershipAuthorizeProjectStrategy.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/security/itemspecific/ItemSpecificSecurity.java:[53,12] Generating com/synopsys/arc/jenkins/plugins/ownership/security/itemspecific/ItemSpecificSecurity.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/security/jobrestrictions/OwnersListJobRestriction.java:[58,12] Generating com/synopsys/arc/jenkins/plugins/ownership/security/jobrestrictions/OwnersListJobRestriction.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/util/ui/UserSelector.java:[52,12] Generating com/synopsys/arc/jenkins/plugins/ownership/util/ui/UserSelector.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/wrappers/OwnershipBuildWrapper.java:[55,12] Generating com/synopsys/arc/jenkins/plugins/ownership/wrappers/OwnershipBuildWrapper.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/org/jenkinsci/plugins/ownership/config/DisplayOptions.java:[50,12] Generating org/jenkinsci/plugins/ownership/config/DisplayOptions.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/org/jenkinsci/plugins/ownership/config/InheritanceOptions.java:[51,12] Generating org/jenkinsci/plugins/ownership/config/InheritanceOptions.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/org/jenkinsci/plugins/ownership/config/PreserveOwnershipPolicy.java:[23,12] Generating org/jenkinsci/plugins/ownership/config/PreserveOwnershipPolicy.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/org/jenkinsci/plugins/ownership/util/environment/EnvSetupOptions.java:[44,12] Generating org/jenkinsci/plugins/ownership/util/environment/EnvSetupOptions.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/org/jenkinsci/plugins/ownership/util/mail/MailOptions.java:[63,12] Generating org/jenkinsci/plugins/ownership/util/mail/MailOptions.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/util/ui/UserSelector.java:[92,31] Generating com/synopsys/arc/jenkins/plugins/ownership/util/ui/UserSelector/DescriptorImpl/doCheckSelectedUserId.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/OwnershipPlugin.java:[244,27] Generating com/synopsys/arc/jenkins/plugins/ownership/OwnershipPlugin/doCheckUser.stapler
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/OwnershipDescription.java: Some input files use or override a deprecated API.
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/OwnershipDescription.java: Recompile with -Xlint:deprecation for details.
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/OwnershipPlugin.java: Some input files use unchecked or unsafe operations.
+[INFO] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/OwnershipPlugin.java: Recompile with -Xlint:unchecked for details.
+[INFO] -------------------------------------------------------------
+[WARNING] COMPILATION WARNING : 
+[INFO] -------------------------------------------------------------
+[WARNING] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/org/jenkinsci/plugins/ownership/model/runs/RunOwnershipAction.java:[31,82] extraneous semicolon
+[WARNING] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/util/UserValidator.java:[30,8] deprecated item is not annotated with @Deprecated
+[INFO] 2 warnings 
+[INFO] -------------------------------------------------------------
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/OwnershipPlugin.java:[61,8] error while writing com.synopsys.arc.jenkins.plugins.ownership.OwnershipPlugin: /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/target/classes/com/synopsys/arc/jenkins/plugins/ownership/OwnershipPlugin.class
+[INFO] 1 error
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.309 s
+[INFO] Finished at: 2025-12-08T19:27:02+01:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project ownership: Compilation failure
+[ERROR] /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/src/main/java/com/synopsys/arc/jenkins/plugins/ownership/OwnershipPlugin.java:[61,8] error while writing com.synopsys.arc.jenkins.plugins.ownership.OwnershipPlugin: /Users/elton/Library/CloudStorage/SynologyDrive-MacbookM3/Jenkins/ownership-plugin/ownership-plugin/target/classes/com/synopsys/arc/jenkins/plugins/ownership/OwnershipPlugin.class
+[ERROR] 
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
