@@ -57,6 +57,12 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
+            <groupId>org.jenkins-ci.main</groupId>
+            <artifactId>jenkins-core</artifactId>
+            <version>2.532</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
             <groupId>com.google.code.findbugs</groupId>
             <artifactId>jsr305</artifactId>
             <version>3.0.2</version>
@@ -176,11 +182,18 @@
             <version>1098.v808b_fd7f8cf4</version>
             <scope>test</scope>
         </dependency>
+
         <dependency> <!--Implicitly required by folders-->
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>credentials</artifactId>
             <version>1453.v9b_a_29777a_b_fd</version>
             <scope>test</scope>
+        </dependency>
+        <!-- Fix Upper Bound Dependencies for workflow-support (via plugin-util-api) -->
+        <dependency>
+            <groupId>org.jenkins-ci.plugins.workflow</groupId>
+            <artifactId>workflow-support</artifactId>
+            <version>989.va_20a_1a_57710a_</version>
         </dependency>
     </dependencies>
    

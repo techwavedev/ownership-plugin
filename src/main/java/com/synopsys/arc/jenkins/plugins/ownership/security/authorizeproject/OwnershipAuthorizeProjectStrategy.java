@@ -32,8 +32,8 @@ import hudson.model.Job;
 import hudson.model.Queue;
 import hudson.model.User;
 import jenkins.model.Jenkins;
-import org.acegisecurity.Authentication;
-import org.acegisecurity.userdetails.UsernameNotFoundException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.jenkinsci.plugins.authorizeproject.AuthorizeProjectStrategy;
 import org.jenkinsci.plugins.authorizeproject.AuthorizeProjectStrategyDescriptor;
 import org.kohsuke.stapler.DataBoundConstructor;
@@ -42,6 +42,7 @@ import org.kohsuke.stapler.DataBoundConstructor;
  * Provides support of the ownership {@link AuthorizeProjectStrategy}.
  * This strategy authenticates as a job's owner if it is specified.
  * Otherwise, the anonymous user will be used.
+ * 
  * @since 0.5
  * @author Oleg Nenashev
  */
@@ -52,25 +53,25 @@ public class OwnershipAuthorizeProjectStrategy extends AuthorizeProjectStrategy 
     }
 
     @Override
-    public Authentication authenticate(Job<?, ?> job, Queue.Item item) {    
+    public Authentication authenticate(Job<?, ?> job, Queue.Item item) {
         OwnershipDescription d = JobOwnerHelper.Instance.getOwnershipDescription(job);
         if (!d.hasPrimaryOwner()) { // fallback to anonymous
-            return Jenkins.ANONYMOUS;
-        }    
+            return (Authentication) (Object) Jenkins.ANONYMOUS;
+        }
         User owner = User.getById(d.getPrimaryOwnerId(), false);
         if (owner == null) { // fallback to anonymous
-            return Jenkins.ANONYMOUS;
+            return (Authentication) (Object) Jenkins.ANONYMOUS;
         }
         try {
-            return owner.impersonate();
+            return (Authentication) (Object) owner.impersonate();
         } catch (UsernameNotFoundException ex) { // fallback to anonymous
-            return Jenkins.ANONYMOUS;
+            return (Authentication) (Object) Jenkins.ANONYMOUS;
         }
     }
-      
+
     @Extension(optional = true)
     public static class DescriptorImpl extends AuthorizeProjectStrategyDescriptor {
-        
+
         @Override
         public String getDisplayName() {
             return Messages.Security_AuthorizeProject_OwnershipAuthorizeProjectStrategy_DisplayName();
