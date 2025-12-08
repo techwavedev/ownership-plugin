@@ -1,4 +1,4 @@
-FROM jenkins/jenkins:2.529-jdk21
+FROM jenkins/jenkins:2.532-jdk21
 
 # Switch to root to install dependencies if needed (optional)
 USER root
