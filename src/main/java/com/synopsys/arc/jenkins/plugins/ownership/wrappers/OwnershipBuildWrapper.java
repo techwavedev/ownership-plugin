@@ -38,17 +38,21 @@ import org.jenkinsci.plugins.ownership.util.environment.EnvSetupOptions;
 import org.kohsuke.stapler.DataBoundConstructor;
 
 /**
- * Provides wrapper, which injects ownership variables into the build environment.
+ * Provides wrapper, which injects ownership variables into the build
+ * environment.
  * The wrapper support both slave and node ownership information.
+ * 
  * @author Oleg Nenashev
  * @since 0.2
  */
 public class OwnershipBuildWrapper extends BuildWrapper {
-    
+
     private @Nonnull EnvSetupOptions envSetupOptions;
     @Deprecated
+    @SuppressFBWarnings(value = "SS_SHOULD_BE_STATIC", justification = "Deprecated field kept for backward compatibility")
     private transient final boolean injectNodeOwnership = false;
     @Deprecated
+    @SuppressFBWarnings(value = "SS_SHOULD_BE_STATIC", justification = "Deprecated field kept for backward compatibility")
     private transient final boolean injectJobOwnership = false;
 
     @DataBoundConstructor
@@ -59,7 +63,7 @@ public class OwnershipBuildWrapper extends BuildWrapper {
     public OwnershipBuildWrapper(boolean injectJobOwnership, boolean injectNodeOwnership) {
         this(new EnvSetupOptions(injectJobOwnership, injectNodeOwnership));
     }
-    
+
     @SuppressFBWarnings(value = "RCN_REDUNDANT_NULLCHECK_OF_NONNULL_VALUE", justification = "Migration of the old data")
     public Object readResolve() {
         if (envSetupOptions == null) {
@@ -69,7 +73,8 @@ public class OwnershipBuildWrapper extends BuildWrapper {
     }
 
     @Override
-    public Environment setUp(AbstractBuild build, Launcher launcher, BuildListener listener) throws IOException, InterruptedException {
+    public Environment setUp(AbstractBuild build, Launcher launcher, BuildListener listener)
+            throws IOException, InterruptedException {
         return new Environment() {
             // Empty instantiation. The entire code has been moved to OwnershipRunListener
         };
@@ -78,7 +83,7 @@ public class OwnershipBuildWrapper extends BuildWrapper {
     public @Nonnull EnvSetupOptions getEnvSetupOptions() {
         return envSetupOptions;
     }
-    
+
     public boolean isInjectJobOwnership() {
         return envSetupOptions.isInjectJobOwnership();
     }
@@ -86,12 +91,12 @@ public class OwnershipBuildWrapper extends BuildWrapper {
     public boolean isInjectNodeOwnership() {
         return envSetupOptions.isInjectNodeOwnership();
     }
-        
+
     @Extension
     public static final DescriptorImpl DESCRIPTOR = new DescriptorImpl();
 
     public static final class DescriptorImpl extends BuildWrapperDescriptor {
-        
+
         public DescriptorImpl() {
             super(OwnershipBuildWrapper.class);
         }
@@ -104,6 +109,6 @@ public class OwnershipBuildWrapper extends BuildWrapper {
         @Override
         public boolean isApplicable(AbstractProject<?, ?> item) {
             return true;
-        } 
+        }
     }
 }

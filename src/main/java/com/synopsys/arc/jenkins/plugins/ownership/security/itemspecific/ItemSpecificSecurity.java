@@ -42,45 +42,46 @@ import org.kohsuke.stapler.StaplerRequest;
 /**
  * Implements item-specific property map.
  * This class relies on {@link AuthorizationMatrixProperty} from Jenkins core.
+ * 
  * @author Oleg Nenashev
  * @since 0.3
  */
 public class ItemSpecificSecurity implements Describable<ItemSpecificSecurity>, Cloneable {
-    
+
     private @Nonnull AuthorizationMatrixProperty permissionsMatrix;
-    
+
     @DataBoundConstructor
     public ItemSpecificSecurity(@CheckForNull AuthorizationMatrixProperty permissionsMatrix) {
-        this.permissionsMatrix = permissionsMatrix != null 
+        this.permissionsMatrix = permissionsMatrix != null
                 ? permissionsMatrix
                 : new AuthorizationMatrixProperty(new TreeMap<Permission, Set<String>>());
     }
 
     @Override
     public ItemSpecificDescriptor getDescriptor() {
-        return DESCRIPTOR; 
+        return DESCRIPTOR;
     }
 
     @Nonnull
     public AuthorizationMatrixProperty getPermissionsMatrix() {
-         return permissionsMatrix;
+        return permissionsMatrix;
     }
 
     @Override
     public ItemSpecificSecurity clone() {
         ItemSpecificSecurity newItem;
         try {
-            newItem = (ItemSpecificSecurity)super.clone();
+            newItem = (ItemSpecificSecurity) super.clone();
             newItem.permissionsMatrix = new AuthorizationMatrixProperty(this.permissionsMatrix.getGrantedPermissions());
             return newItem;
         } catch (CloneNotSupportedException ex) {
             Logger.getLogger(ItemSpecificSecurity.class.getName()).log(Level.SEVERE, null, ex);
             return null;
-        }     
+        }
     }
-        
+
     public static final ItemSpecificDescriptor DESCRIPTOR = new ItemSpecificDescriptor();
-    
+
     @Extension
     public static class ItemSpecificDescriptor extends Descriptor<ItemSpecificSecurity> {
         @Override
@@ -92,8 +93,11 @@ public class ItemSpecificSecurity implements Describable<ItemSpecificSecurity>, 
         public ItemSpecificSecurity newInstance(StaplerRequest req, JSONObject formData) throws FormException {
             AuthorizationMatrixProperty prop = null;
             if (formData.containsKey("permissionsMatrix")) {
-                Descriptor<?> d= Jenkins.getActiveInstance().getDescriptor(AuthorizationMatrixProperty.class);
-                prop = (AuthorizationMatrixProperty)d.newInstance(req, formData.getJSONObject("permissionsMatrix"));
+                Descriptor<?> d = Jenkins.getActiveInstance().getDescriptor(AuthorizationMatrixProperty.class);
+                if (d != null) {
+                    prop = (AuthorizationMatrixProperty) d.newInstance(req,
+                            formData.getJSONObject("permissionsMatrix"));
+                }
             }
             return new ItemSpecificSecurity(prop);
         }
