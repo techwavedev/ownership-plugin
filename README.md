@@ -9,7 +9,7 @@ Ownership Plugin for Jenkins (Security Fork)
 
 [![Join the chat at https://gitter.im/jenkinsci/ownership-plugin](https://badges.gitter.im/jenkinsci/ownership-plugin.svg)](https://gitter.im/jenkinsci/ownership-plugin?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 [![Jenkins Plugin](https://img.shields.io/jenkins/plugin/v/ownership.svg)](https://plugins.jenkins.io/ownership)
-[![GitHub release](https://img.shields.io/github/release/jenkinsci/ownership-plugin.svg?label=changelog)](https://github.com/jenkinsci/ownership-plugin/releases/latest)
+[![GitHub release](https://img.shields.io/github/release/techwavedev/ownership-plugin.svg?label=changelog)](https://github.com/techwavedev/ownership-plugin/releases/latest)
 [![Jenkins Plugin Installs](https://img.shields.io/jenkins/plugin/i/ownership.svg?color=blue)](https://plugins.jenkins.io/ownership)
 
 This plugin provides an ownership engine for [Jenkins](https://jenkins.io/) automation server. 
