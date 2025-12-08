@@ -213,6 +213,9 @@ public class OwnershipDescription implements Serializable {
     {
         // Read primary owner
         String primaryOwnerId = formData.getString( "primaryOwner" );
+        if (primaryOwnerId != null) {
+             validateId(primaryOwnerId);
+        }
 
         // Read coowners
         Set<String> secondaryOwnerIds = new TreeSet<>();
@@ -234,7 +237,14 @@ public class OwnershipDescription implements Serializable {
         
         //TODO: validate user string
         if (userId != null) {
+            validateId(userId);
             target.add(userId);
+        }
+    }
+
+    private static void validateId(@Nonnull String id) throws Descriptor.FormException {
+        if (id.contains("&") || id.contains("<") || id.contains(">") || id.contains("\"") || id.contains("'")) {
+             throw new Descriptor.FormException("User ID contains unsafe characters", "owners");
         }
     }
               

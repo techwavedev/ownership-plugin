@@ -81,6 +81,9 @@ public class FolderOwnershipAction extends ItemOwnershipAction<AbstractFolder<?>
     }
     
     public HttpResponse doOwnersSubmit(StaplerRequest req, StaplerResponse rsp) throws IOException, UnsupportedEncodingException, ServletException, Descriptor.FormException {
+        if (!req.getMethod().equals("POST")) {
+            throw new ServletException("Must be POST, Can't be " + req.getMethod());
+        }
         getDescribedItem().checkPermission(OwnershipPlugin.MANAGE_ITEMS_OWNERSHIP);
         
         JSONObject jsonOwnership = req.getSubmittedForm().getJSONObject("owners");

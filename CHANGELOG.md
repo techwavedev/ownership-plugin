@@ -1,4 +1,4 @@
-Changelog
+dChangelog
 -----
 
 | WARNING: Changelogs have been moved to [GitHub Releases](https://github.com/jenkinsci/ownership/releases) |
@@ -7,6 +7,24 @@ Changelog
 ### New releases
 
 See [GitHub Releases](https://github.com/jenkinsci/ownership/releases).
+
+### 0.13.1 (Maintained by Techwave)
+
+Release date: Dec 08, 2025
+
+* **Security Fork**: Maintained by Techwave to fix security issues and keep the project updated.
+* **Infrastructure**: Added Docker-based local testing environment `Dockerfile`.
+* **CI/QA**: Added GitHub Actions workflow `.github/workflows/ci.yml` for automated testing and static analysis.
+* **Fix**: Resolves build failures on modern JDKs (downgraded target to Java 17).
+* **Fix**: Addresses SpotBugs quality gate violations.
+
+
+Release date: Dec 08, 2025
+
+* [SECURITY-2062](https://www.jenkins.io/security/advisory/2022-03-29/#SECURITY-2062) -
+  Fix CSRF vulnerability by enforcing POST checks on ownership management actions.
+* [SECURITY-2285](https://www.jenkins.io/security/advisory/2022-03-29/#SECURITY-2285) -
+  Fix Stored XSS vulnerability by sanitizing user inputs in ownership descriptions.
 
 ### 0.12.1
 

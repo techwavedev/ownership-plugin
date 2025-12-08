@@ -1,5 +1,11 @@
-Ownership Plugin for Jenkins
+Ownership Plugin for Jenkins (Security Fork)
 ================
+
+> [!IMPORTANT]
+> **This is a maintained fork of the original Ownership Plugin.**
+> It is intended to fix security issues and keep the project updated, as the original project appears to be abandoned.
+
+
 
 [![Join the chat at https://gitter.im/jenkinsci/ownership-plugin](https://badges.gitter.im/jenkinsci/ownership-plugin.svg)](https://gitter.im/jenkinsci/ownership-plugin?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 [![Jenkins Plugin](https://img.shields.io/jenkins/plugin/v/ownership.svg)](https://plugins.jenkins.io/ownership)
