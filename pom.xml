@@ -9,7 +9,7 @@
     
     <groupId>com.synopsys.jenkinsci</groupId>
     <artifactId>ownership-techwave</artifactId>
-    <version>0.14.0</version>
+    <version>0.14.1</version>
     <name>Ownership Plugin (Techwave Security Fork)</name>
     <packaging>hpi</packaging>
     <description>Provides explicit ownership of jobs and nodes. (Security Fork)</description>
