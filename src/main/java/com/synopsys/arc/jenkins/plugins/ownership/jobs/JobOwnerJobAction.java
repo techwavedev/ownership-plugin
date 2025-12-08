@@ -50,12 +50,13 @@ import org.kohsuke.stapler.StaplerResponse;
  * Ownership action for jobs.
  * The action displays "Manage Ownership" action on the left panel.
  * Actually, this action injects {@link JobOwnerJobProperty} into the project.
+ * 
  * @author Oleg Nenashev
  */
-public class JobOwnerJobAction extends ItemOwnershipAction<Job<?,?>> {
-     
+public class JobOwnerJobAction extends ItemOwnershipAction<Job<?, ?>> {
+
     public JobOwnerJobAction(Job<?, ?> job) {
-      super(job);
+        super(job);
     }
 
     @Nonnull
@@ -63,21 +64,22 @@ public class JobOwnerJobAction extends ItemOwnershipAction<Job<?,?>> {
     public JobOwnerHelper helper() {
         return JobOwnerHelper.Instance;
     }
-       
-    /** 
+
+    /**
      * Gets described job.
+     * 
      * @deprecated Just for compatibility with 0.0.1
      */
     @Deprecated
     public Job<?, ?> getJob() {
         return getDescribedItem();
     }
-    
+
     @Override
     public Permission getOwnerPermission() {
         return OwnershipPlugin.MANAGE_ITEMS_OWNERSHIP;
     }
-    
+
     @Override
     public Permission getProjectSpecificPermission() {
         return OwnershipPlugin.MANAGE_ITEMS_OWNERSHIP;
@@ -86,24 +88,25 @@ public class JobOwnerJobAction extends ItemOwnershipAction<Job<?,?>> {
     @Override
     public OwnershipDescription getOwnership() {
         return helper().getOwnershipDescription(getDescribedItem());
-    } 
-    
+    }
+
     @CheckForNull
     public ItemSpecificSecurity getItemSpecificSecurity() {
         JobOwnerJobProperty prop = JobOwnerHelper.getOwnerProperty(getDescribedItem());
         if (prop != null && prop.hasItemSpecificSecurity()) {
-             return prop.getItemSpecificSecurity();
-        }        
+            return prop.getItemSpecificSecurity();
+        }
         return getGlobalItemSpecificSecurity();
     }
-    
+
     @CheckForNull
     private static ItemSpecificSecurity getGlobalItemSpecificSecurity() {
         return OwnershipPlugin.getInstance().getDefaultJobsSecurity();
     }
-    
+
     /**
      * Checks if the described item has a job-specific security defined.
+     * 
      * @return true if the item has a job-specific security
      * @since 0.3.1
      */
@@ -113,8 +116,9 @@ public class JobOwnerJobAction extends ItemOwnershipAction<Job<?,?>> {
     }
 
     /**
-     * Gets descriptor of item-specific security page. 
+     * Gets descriptor of item-specific security page.
      * This method is being used by UI.
+     * 
      * @return A descriptor of {@link ItemSpecificSecurity}
      */
     public ItemSpecificSecurity.ItemSpecificDescriptor getItemSpecificDescriptor() {
@@ -125,27 +129,25 @@ public class JobOwnerJobAction extends ItemOwnershipAction<Job<?,?>> {
     public boolean actionIsAvailable() {
         return getDescribedItem().hasPermission(OwnershipPlugin.MANAGE_ITEMS_OWNERSHIP);
     }
-    
-    public HttpResponse doOwnersSubmit(StaplerRequest req, StaplerResponse rsp) throws IOException, UnsupportedEncodingException, ServletException, Descriptor.FormException {
-        if (!req.getMethod().equals("POST")) {
-            throw new ServletException("Must be POST, Can't be " + req.getMethod());
-        }
+
+    @org.kohsuke.stapler.interceptor.RequirePOST
+    public HttpResponse doOwnersSubmit(StaplerRequest req, StaplerResponse rsp)
+            throws IOException, UnsupportedEncodingException, ServletException, Descriptor.FormException {
         getDescribedItem().checkPermission(OwnershipPlugin.MANAGE_ITEMS_OWNERSHIP);
-        
+
         JSONObject jsonOwnership = req.getSubmittedForm().getJSONObject("owners");
         OwnershipDescription descr = OwnershipDescription.parseJSON(jsonOwnership);
         JobOwnerHelper.setOwnership(getDescribedItem(), descr);
-        
+
         return HttpResponses.redirectViaContextPath(getDescribedItem().getUrl());
     }
-    
-    public HttpResponse doProjectSpecificSecuritySubmit(StaplerRequest req, StaplerResponse rsp) throws IOException, ServletException, Descriptor.FormException {
-        if (!req.getMethod().equals("POST")) {
-            throw new ServletException("Must be POST, Can't be " + req.getMethod());
-        }
+
+    @org.kohsuke.stapler.interceptor.RequirePOST
+    public HttpResponse doProjectSpecificSecuritySubmit(StaplerRequest req, StaplerResponse rsp)
+            throws IOException, ServletException, Descriptor.FormException {
         getDescribedItem().checkPermission(OwnershipPlugin.MANAGE_ITEMS_OWNERSHIP);
         JSONObject form = req.getSubmittedForm();
-        
+
         if (form.containsKey("itemSpecificSecurity")) {
             JSONObject jsonSpecificSecurity = req.getSubmittedForm().getJSONObject("itemSpecificSecurity");
             ItemSpecificSecurity specific = ItemSpecificSecurity.DESCRIPTOR.newInstance(req, jsonSpecificSecurity);
@@ -156,16 +158,15 @@ public class JobOwnerJobAction extends ItemOwnershipAction<Job<?,?>> {
 
         return HttpResponses.redirectViaContextPath(getDescribedItem().getUrl());
     }
-    
-    public HttpResponse doRestoreDefaultSpecificSecuritySubmit(StaplerRequest req, StaplerResponse rsp) throws IOException, ServletException, Descriptor.FormException {
-        if (!req.getMethod().equals("POST")) {
-            throw new ServletException("Must be POST, Can't be " + req.getMethod());
-        }
+
+    @org.kohsuke.stapler.interceptor.RequirePOST
+    public HttpResponse doRestoreDefaultSpecificSecuritySubmit(StaplerRequest req, StaplerResponse rsp)
+            throws IOException, ServletException, Descriptor.FormException {
         getDescribedItem().checkPermission(OwnershipPlugin.MANAGE_ITEMS_OWNERSHIP);
         // Get default security
         ItemSpecificSecurity defaultJobsSecurity = OwnershipPlugin.getInstance().getDefaultJobsSecurity();
         ItemSpecificSecurity val = defaultJobsSecurity != null ? defaultJobsSecurity.clone() : null;
-        
+
         JobOwnerHelper.setProjectSpecificSecurity(getDescribedItem(), val);
         return HttpResponses.redirectViaContextPath(getDescribedItem().getUrl());
     }

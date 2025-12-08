@@ -241,7 +241,9 @@ public class OwnershipPlugin extends Plugin {
         return OwnershipLayoutFormatterProvider.DEFAULT_PROVIDER;
     }
 
+    @org.kohsuke.stapler.interceptor.RequirePOST
     public FormValidation doCheckUser(@QueryParameter String userId) {
+        jenkins.model.Jenkins.get().checkPermission(jenkins.model.Jenkins.READ);
         userId = Util.fixEmptyAndTrim(userId);
         if (userId == null) {
             return FormValidation.error("Field is empty. Field will be ignored");
