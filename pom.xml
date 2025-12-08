@@ -74,6 +74,12 @@
             <version>400.v35420b_922dcb_</version>
             <optional>true</optional>
         </dependency>
+        <!-- Fix for CVE-2024-39458 (Structs Plugin Secrets Exposure) -->
+        <dependency>
+            <groupId>org.jenkins-ci.plugins</groupId>
+            <artifactId>structs</artifactId>
+            <version>353.v261ea_40a_80fb_</version>
+        </dependency>
         <dependency>
             <groupId>com.synopsys.arc.jenkinsci.plugins</groupId>
             <artifactId>job-restrictions</artifactId>
