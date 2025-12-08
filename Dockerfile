@@ -8,6 +8,7 @@ USER jenkins
 
 # Install dependencies required by the ownership plugin
 RUN jenkins-plugin-cli --plugins \
+    matrix-project \
     matrix-auth \
     font-awesome-api \
     mailer \
