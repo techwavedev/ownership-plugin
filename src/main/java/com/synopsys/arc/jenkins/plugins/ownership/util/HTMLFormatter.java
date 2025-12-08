@@ -36,43 +36,46 @@ import org.kohsuke.accmod.restrictions.NoExternalUse;
 
 /**
  * Provides additional formatters for jelly layout.
+ * 
  * @author Oleg Nenashev
  * @since 0.2
  */
 @Restricted(NoExternalUse.class)
 public class HTMLFormatter {
-    
+
     /**
      * Formats user's e-mail link.
+     * 
      * @param userId id of the user
      * @return User e-mail in the following format: &lt;user@doma.in&gt;
      */
     public static @CheckForNull String formatEmailURI(@Nonnull String userId) {
         String email = Functions.escape(UserStringFormatter.formatEmail(userId));
         if (email != null) {
-            return "<a href=\"mailto:"+email+"\">&lt;"+email+"&gt;</a>";
+            return "<a href=\"mailto:" + email + "\">&lt;" + email + "&gt;</a>";
         } else {
             return null;
-        }          
+        }
     }
-    
+
     public static @Nonnull String formatShortUserURI(@Nonnull String userId) {
         return formatUserURI(userId, false);
     }
-    
+
     public static @Nonnull String formatUserURI(@Nonnull String userId) {
         return formatUserURI(userId, true);
     }
-    
+
     public static @Nonnull String formatUserURI(@Nonnull String userId, boolean useLongFormat) {
         User usr = User.getById(userId, false);
         if (usr != null) {
-            String userStr = useLongFormat 
-                ? usr.getDisplayName()
-                : UserStringFormatter.formatShort(usr.getId());
-            return "<a href=\""+Jenkins.getActiveInstance().getRootUrl()+"user/"+Functions.escape(userId)+"\">"+Functions.escape(userStr)+"</a>";
+            String userStr = useLongFormat
+                    ? usr.getDisplayName()
+                    : UserStringFormatter.formatShort(usr.getId());
+            return "<a href=\"" + Jenkins.getActiveInstance().getRootUrl() + "user/" + Functions.escape(userId) + "\">"
+                    + Functions.escape(userStr) + "</a>";
         } else { // just return name w/o hyperlink
-            return userId + " (unregistered)";
+            return Functions.escape(userId) + " (unregistered)";
         }
     }
 }

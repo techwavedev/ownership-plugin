@@ -8,9 +8,9 @@
     </parent>
     
     <groupId>com.synopsys.jenkinsci</groupId>
-    <artifactId>ownership</artifactId>
+    <artifactId>ownership-techwave</artifactId>
     <version>0.14.0</version>
-    <name>Job and Node ownership plugin</name>
+    <name>Ownership Plugin (Techwave Security Fork)</name>
     <packaging>hpi</packaging>
     <description>Provides explicit ownership of jobs and nodes. (Security Fork)</description>
     <url>https://github.com/techwavedev/ownership-plugin</url>
