@@ -8,7 +8,16 @@ dChangelog
 
 See [GitHub Releases](https://github.com/jenkinsci/ownership/releases).
 
-### 0.13.1
+### 0.13.1 (Maintained by Techwave)
+
+Release date: Dec 08, 2025
+
+* **Security Fork**: Maintained by Techwave to fix security issues and keep the project updated.
+* **Infrastructure**: Added Docker-based local testing environment `Dockerfile`.
+* **CI/QA**: Added GitHub Actions workflow `.github/workflows/ci.yml` for automated testing and static analysis.
+* **Fix**: Resolves build failures on modern JDKs (downgraded target to Java 17).
+* **Fix**: Addresses SpotBugs quality gate violations.
+
 
 Release date: Dec 08, 2025
 
