@@ -8,6 +8,15 @@ Changelog
 
 See [GitHub Releases](https://github.com/jenkinsci/ownership/releases).
 
+### 0.13.1
+
+Release date: Dec 08, 2025
+
+* [SECURITY-2062](https://www.jenkins.io/security/advisory/2022-03-29/#SECURITY-2062) -
+  Fix CSRF vulnerability by enforcing POST checks on ownership management actions.
+* [SECURITY-2285](https://www.jenkins.io/security/advisory/2022-03-29/#SECURITY-2285) -
+  Fix Stored XSS vulnerability by sanitizing user inputs in ownership descriptions.
+
 ### 0.12.1
 
 Release date: Apr 30, 2018
