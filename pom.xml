@@ -3,7 +3,7 @@
     <parent>
         <groupId>org.jenkins-ci.plugins</groupId>
         <artifactId>plugin</artifactId>
-        <version>4.88</version>
+        <version>5.28</version>
         <relativePath />
     </parent>
     
@@ -53,9 +53,10 @@
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
-            <version>5.0.0</version>
+            <version>6.1.0</version>
             <scope>provided</scope>
         </dependency>
+
         <dependency>
             <groupId>com.google.code.findbugs</groupId>
             <artifactId>jsr305</artifactId>
@@ -71,13 +72,19 @@
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>token-macro</artifactId>
-            <version>400.v35420b_922dcb_</version>
+            <version>477.vd4f0dc3cb_cf1</version>
             <optional>true</optional>
+        </dependency>
+        <!-- Fix for CVE-2024-39458 (Structs Plugin Secrets Exposure) -->
+        <dependency>
+            <groupId>org.jenkins-ci.plugins</groupId>
+            <artifactId>structs</artifactId>
+            <version>353.v261ea_40a_80fb_</version>
         </dependency>
         <dependency>
             <groupId>com.synopsys.arc.jenkinsci.plugins</groupId>
             <artifactId>job-restrictions</artifactId>
-            <version>0.8</version>
+            <version>216.v0732cc7fb_076</version>
             <optional>true</optional>
         </dependency>
         <dependency>
@@ -94,7 +101,7 @@
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>authorize-project</artifactId>
-            <version>1.8.0</version>
+            <version>2.0.0</version>
             <optional>true</optional>
         </dependency>
 
@@ -107,7 +114,7 @@
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>matrix-auth</artifactId>
-            <version>3.2.4</version>
+            <version>3.2.9</version>
         </dependency>
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
@@ -117,7 +124,7 @@
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>apache-httpcomponents-client-4-api</artifactId>
-            <version>4.5.14-268.v37113894b_d72</version>
+            <version>4.5.14-269.vfa_2321039a_83</version>
         </dependency>
         <dependency>
             <groupId>org.jenkins-ci.plugins.workflow</groupId>
@@ -127,22 +134,22 @@
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>font-awesome-api</artifactId>
-            <version>6.7.2-1</version>
+            <version>7.1.0-882.v1dfb_771e3278</version>
         </dependency>
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>caffeine-api</artifactId>
-            <version>3.2.0-166.v72a_6d74b_870f</version>
+            <version>3.2.3-194.v31a_b_f7a_b_5a_81</version>
         </dependency>
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>plugin-util-api</artifactId>
-            <version>6.1.0</version>
+            <version>6.1192.v30fe6e2837ff</version>
         </dependency>
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>commons-lang3-api</artifactId>
-            <version>3.18.0-98.v3a_674c06072d</version>
+            <version>3.19.0-104.v12125f33a_255</version>
         </dependency>
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
@@ -154,27 +161,34 @@
         <dependency>
             <groupId>org.jenkins-ci.plugins.workflow</groupId>
             <artifactId>workflow-step-api</artifactId>
-            <version>657.v03b_e8115821b_</version>
+            <version>710.v3e456cc85233</version>
             <classifier>tests</classifier>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.jenkins-ci.plugins.workflow</groupId>
             <artifactId>workflow-job</artifactId>
-            <version>1472.ve4d5eca_143c4</version>
+            <version>1559.va_a_533730b_ea_d</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.jenkins-ci.plugins.workflow</groupId>
             <artifactId>workflow-basic-steps</artifactId>
-            <version>1058.vcb_fc1e3a_21a_9</version>
+            <version>1098.v808b_fd7f8cf4</version>
             <scope>test</scope>
         </dependency>
+
         <dependency> <!--Implicitly required by folders-->
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>credentials</artifactId>
             <version>1453.v9b_a_29777a_b_fd</version>
             <scope>test</scope>
+        </dependency>
+        <!-- Fix Upper Bound Dependencies for workflow-support (via plugin-util-api) -->
+        <dependency>
+            <groupId>org.jenkins-ci.plugins.workflow</groupId>
+            <artifactId>workflow-support</artifactId>
+            <version>989.va_20a_1a_57710a_</version>
         </dependency>
     </dependencies>
    
