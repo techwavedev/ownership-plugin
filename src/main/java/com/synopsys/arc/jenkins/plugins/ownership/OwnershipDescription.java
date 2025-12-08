@@ -49,16 +49,17 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import jenkins.model.Jenkins;
 import net.sf.json.JSONObject;
-import org.acegisecurity.AccessDeniedException;
-import org.acegisecurity.Authentication;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
 import org.jenkinsci.plugins.ownership.model.OwnershipHelperLocator;
 import org.jenkinsci.plugins.scriptsecurity.sandbox.whitelists.Whitelisted;
 import org.kohsuke.stapler.Stapler;
 import org.kohsuke.stapler.StaplerRequest;
 
 /**
- * Contains description of item's ownership. 
+ * Contains description of item's ownership.
  * This class is a main information entry for all ownership features.
+ * 
  * @author Oleg Nenashev
  * @since 0.0.3
  */
@@ -70,29 +71,30 @@ public class OwnershipDescription implements Serializable {
      * Disabled description, which means that ownership is disabled
      */
     public static final OwnershipDescription DISABLED_DESCR = new OwnershipDescription(false, "");
-    
+
     /**
      * Indicates if ownership is enabled
      */
     @Whitelisted
     boolean ownershipEnabled;
-    
+
     /**
      * UserId of primary user
      */
     String primaryOwnerId;
-    
+
     /**
      * Sids of the secondary owners (fka co-owners).
-     * Sids can include users and groups.  
+     * Sids can include users and groups.
      */
     @Whitelisted
     Set<String> coownersIds;
 
     /**
      * Constructor.
+     * 
      * @param ownershipEnabled indicates that the ownership is enabled
-     * @param primaryOwnerId userId of primary owner
+     * @param primaryOwnerId   userId of primary owner
      * @deprecated Use constructor with secondary owners specification
      */
     @Deprecated
@@ -103,16 +105,20 @@ public class OwnershipDescription implements Serializable {
     /**
      * Constructor.
      * Class is being used as DataBound in {@link OwnerNodeProperty}.
-     * @param ownershipEnabled Indicates that the ownership is enabled.
-     * @param primaryOwnerId userId of primary owner. Use null if there is no owner 
-     * @param secondaryOwnerIds userIds of secondary owners. Use {@code null} if there is no secondary owners.
+     * 
+     * @param ownershipEnabled  Indicates that the ownership is enabled.
+     * @param primaryOwnerId    userId of primary owner. Use null if there is no
+     *                          owner
+     * @param secondaryOwnerIds userIds of secondary owners. Use {@code null} if
+     *                          there is no secondary owners.
      */
-    public OwnershipDescription(boolean ownershipEnabled, @Nullable String primaryOwnerId, @Nullable Collection<String> secondaryOwnerIds) {
+    public OwnershipDescription(boolean ownershipEnabled, @Nullable String primaryOwnerId,
+            @Nullable Collection<String> secondaryOwnerIds) {
         this.ownershipEnabled = ownershipEnabled;
         this.primaryOwnerId = primaryOwnerId;
-        this.coownersIds =  secondaryOwnerIds != null ? new TreeSet<>(secondaryOwnerIds) : new TreeSet<String>();
+        this.coownersIds = secondaryOwnerIds != null ? new TreeSet<>(secondaryOwnerIds) : new TreeSet<String>();
     }
-    
+
     public void assign(@Nonnull OwnershipDescription descr) {
         this.ownershipEnabled = descr.ownershipEnabled;
         this.primaryOwnerId = descr.primaryOwnerId;
@@ -124,7 +130,7 @@ public class OwnershipDescription implements Serializable {
         if (!ownershipEnabled) {
             return "ownership:disabled";
         }
-           
+
         StringBuilder builder = new StringBuilder();
         builder.append("primary owner=");
         builder.append(primaryOwnerId);
@@ -138,30 +144,33 @@ public class OwnershipDescription implements Serializable {
         }
         return builder.toString();
     }
-    
+
     /**
      * Check if ownership is enabled.
+     * 
      * @return true if ownership is enabled
      */
     @Whitelisted
     public boolean isOwnershipEnabled() {
         return ownershipEnabled;
     }
-   
+
     /**
      * Gets id of primary owner.
+     * 
      * @return userId of the primary owner. The result will be "unknown" if the
-     * user is not specified.
+     *         user is not specified.
      */
     @Whitelisted
-    public @Nonnull String getPrimaryOwnerId() {        
-        return ownershipEnabled ? primaryOwnerId :  User.getUnknown().getId();
+    public @Nonnull String getPrimaryOwnerId() {
+        return ownershipEnabled ? primaryOwnerId : User.getUnknown().getId();
     }
-    
+
     /**
      * Get primary owner.
+     * 
      * @return Primary owner's user. The result may be null if someone deletes
-     * a user.
+     *         a user.
      */
     @CheckForNull
     public User getPrimaryOwner() {
@@ -170,6 +179,7 @@ public class OwnershipDescription implements Serializable {
 
     /**
      * Gets list of secondary owners (fka co-owners).
+     * 
      * @return Collection of secondary owners
      * @deprecated use {@link #getSecondaryOwnerIds()}
      */
@@ -178,9 +188,10 @@ public class OwnershipDescription implements Serializable {
     public Set<String> getCoownersIds() {
         return getSecondaryOwnerIds();
     }
-    
+
     /**
      * Gets list of secondary owners.
+     * 
      * @return Collection of secondary owners
      * @since 0.9
      */
@@ -189,7 +200,7 @@ public class OwnershipDescription implements Serializable {
     public Set<String> getSecondaryOwnerIds() {
         return coownersIds;
     }
-    
+
     /**
      * @deprecated Use {@link #parseJSON(net.sf.json.JSONObject)} instead.
      */
@@ -200,42 +211,42 @@ public class OwnershipDescription implements Serializable {
             throws Descriptor.FormException {
         return parseJSON(formData);
     }
-    
+
     /**
      * Parse a JSON input to construct the ownership description.
+     * 
      * @param formData Object with a data
-     * @return Ownership Description 
+     * @return Ownership Description
      * @throws hudson.model.Descriptor.FormException Parsing error
      */
     @Nonnull
     public static OwnershipDescription parseJSON(JSONObject formData)
-            throws Descriptor.FormException
-    {
+            throws Descriptor.FormException {
         // Read primary owner
-        String primaryOwnerId = formData.getString( "primaryOwner" );
+        String primaryOwnerId = formData.getString("primaryOwner");
         if (primaryOwnerId != null) {
-             validateId(primaryOwnerId);
+            validateId(primaryOwnerId);
         }
 
         // Read coowners
         Set<String> secondaryOwnerIds = new TreeSet<>();
         if (formData.has("coOwners")) {
             JSONObject coOwners = formData.optJSONObject("coOwners");
-            if (coOwners == null) {         
+            if (coOwners == null) {
                 for (Object obj : formData.getJSONArray("coOwners")) {
-                   addUser(secondaryOwnerIds, (JSONObject)obj);
+                    addUser(secondaryOwnerIds, (JSONObject) obj);
                 }
             } else {
                 addUser(secondaryOwnerIds, coOwners);
             }
-        }   
+        }
         return new OwnershipDescription(true, primaryOwnerId, secondaryOwnerIds);
     }
-    
+
     private static void addUser(Set<String> target, JSONObject userObj) throws Descriptor.FormException {
         String userId = Util.fixEmptyAndTrim(userObj.getString("coOwner"));
-        
-        //TODO: validate user string
+
+        // TODO: validate user string
         if (userId != null) {
             validateId(userId);
             target.add(userId);
@@ -244,15 +255,17 @@ public class OwnershipDescription implements Serializable {
 
     private static void validateId(@Nonnull String id) throws Descriptor.FormException {
         if (id.contains("&") || id.contains("<") || id.contains(">") || id.contains("\"") || id.contains("'")) {
-             throw new Descriptor.FormException("User ID contains unsafe characters", "owners");
+            throw new Descriptor.FormException("User ID contains unsafe characters", "owners");
         }
     }
-              
+
     /**
      * Check if User is an owner.
-     * @param user User to be checked
+     * 
+     * @param user                   User to be checked
      * @param includeSecondaryOwners Check if user belongs to secondary owners
-     * @return {@code true} if the user belongs to primary owners (and/or secondary owners)
+     * @return {@code true} if the user belongs to primary owners (and/or secondary
+     *         owners)
      */
     public boolean isOwner(User user, boolean includeSecondaryOwners) {
         if (user == null) {
@@ -268,24 +281,27 @@ public class OwnershipDescription implements Serializable {
         }
         return false;
     }
-    
+
     @Whitelisted
     public boolean hasPrimaryOwner() {
         return ownershipEnabled && getPrimaryOwner() != null;
     }
+
     /**
      * Checks if the specified user is a primary owner.
+     * 
      * @param user User to be checked
      * @return {@code true} if the user is a primary owner
      */
     public boolean isPrimaryOwner(@CheckForNull User user) {
         return user != null && user == getPrimaryOwner();
     }
-    
+
     /**
      * Gets ID of the primary owner.
+     * 
      * @return userId of the primary owner. The result will be "unknown" if the
-     * user is not specified.
+     *         user is not specified.
      * @since 0.9
      * @deprecated Use {@link #getPrimaryOwnerId()}
      */
@@ -293,23 +309,27 @@ public class OwnershipDescription implements Serializable {
     public @Nonnull String getOwnerId() {
         return getPrimaryOwnerId();
     }
-    
+
     /**
      * Gets primary owner's e-mail.
-     * This method utilizes {@link OwnershipPlugin} global configuration to resolve emails.
+     * This method utilizes {@link OwnershipPlugin} global configuration to resolve
+     * emails.
+     * 
      * @return Primary owner's e-mail or empty string if it is not available
      * @since 0.9
-     * @deprecated Use {@link #getPrimaryOwnerEmail()} 
+     * @deprecated Use {@link #getPrimaryOwnerEmail()}
      */
     @Nonnull
     @Deprecated
     public String getOwnerEmail() {
         return getPrimaryOwnerEmail();
     }
-    
+
     /**
      * Gets primary owner's e-mail.
-     * This method utilizes {@link OwnershipPlugin} global configuration to resolve emails.
+     * This method utilizes {@link OwnershipPlugin} global configuration to resolve
+     * emails.
+     * 
      * @return Primary owner's e-mail or empty string if it is not available
      * @since 0.9
      */
@@ -318,9 +338,10 @@ public class OwnershipDescription implements Serializable {
     public String getPrimaryOwnerEmail() {
         return OwnershipDescriptionHelper.getOwnerEmail(this);
     }
-    
+
     /**
      * Gets a comma-separated list of co-owners.
+     * 
      * @return List of co-owner user IDs
      * @deprecated use {@link #getSecondaryOwnerIds()}
      */
@@ -328,10 +349,12 @@ public class OwnershipDescription implements Serializable {
     public @Nonnull Set<String> getCoOwnerIds() {
         return coownersIds;
     }
-    
+
     /**
      * Gets e-mails of secondary owners.
-     * This method utilizes {@link OwnershipPlugin} global configuration to resolve emails.
+     * This method utilizes {@link OwnershipPlugin} global configuration to resolve
+     * emails.
+     * 
      * @return List of secondary owner e-mails (may be empty)
      * @deprecated use {@link #getSecondaryOwnerEmails()}
      */
@@ -339,10 +362,12 @@ public class OwnershipDescription implements Serializable {
     public @Nonnull Set<String> getCoOwnerEmails() {
         return OwnershipDescriptionHelper.getSecondaryOwnerEmails(this, false);
     }
-    
+
     /**
      * Gets e-mails of secondary owners.
-     * This method utilizes {@link OwnershipPlugin} global configuration to resolve emails.
+     * This method utilizes {@link OwnershipPlugin} global configuration to resolve
+     * emails.
+     * 
      * @return List of secondary owner e-mails (may be empty)
      * @since 0.9
      */
@@ -378,29 +403,35 @@ public class OwnershipDescription implements Serializable {
             // Treat disabled ownership configurations as equal ones
             return true;
         }
-        
-        if ((this.primaryOwnerId == null) ? (other.primaryOwnerId != null) : !this.primaryOwnerId.equals(other.primaryOwnerId)) {
+
+        if ((this.primaryOwnerId == null) ? (other.primaryOwnerId != null)
+                : !this.primaryOwnerId.equals(other.primaryOwnerId)) {
             return false;
         }
-        if (this.coownersIds != other.coownersIds && (this.coownersIds == null || !this.coownersIds.equals(other.coownersIds))) {
+        if (this.coownersIds != other.coownersIds
+                && (this.coownersIds == null || !this.coownersIds.equals(other.coownersIds))) {
             return false;
         }
         return true;
     }
-    
+
     protected Object readResolve() throws ObjectStreamException {
         checkUnsecuredConfiguration();
         return this;
     }
 
     /**
-     * If the ownership is being deserialized because of a REST call or CLI command, we need to
-     * make sure that either the ownership is unchanged, or that the user performing the command
-     * has permission to manage ownership for the object attached to this {@link OwnershipDescription}.
+     * If the ownership is being deserialized because of a REST call or CLI command,
+     * we need to
+     * make sure that either the ownership is unchanged, or that the user performing
+     * the command
+     * has permission to manage ownership for the object attached to this
+     * {@link OwnershipDescription}.
      */
+    @SuppressFBWarnings(value = "EC_UNRELATED_TYPES_USING_POINTER_EQUALITY", justification = "Runtime vs Compile time type mismatch due to Jenkins core shift")
     private void checkUnsecuredConfiguration() throws ObjectStreamException {
-        Authentication authentication = Jenkins.getAuthentication();
-        if (authentication == ACL.SYSTEM) {
+        Authentication authentication = (Authentication) (Object) Jenkins.getAuthentication();
+        if ((Object) authentication == (Object) ACL.SYSTEM) { // Cast to bypass compiler mismatch if present
             return;
         }
         StaplerRequest request = Stapler.getCurrentRequest();
@@ -419,23 +450,26 @@ public class OwnershipDescription implements Serializable {
                             "Jenkins.ADMINISTER permissions will be required to change ownership", context);
                 }
             } else {
-                //TODO: maybe it should rejected, because there is no use-cases for it so far AFAIK
+                // TODO: maybe it should rejected, because there is no use-cases for it so far
+                // AFAIK
                 LOGGER.log(Level.WARNING, "Ownership Description is used outside the object context. " +
                         "Jenkins.ADMINISTER permissions will be required to change ownership");
             }
         }
-        // We don't know what object this OwnershipDescription belongs to, so we require Overall/Administer permissions.
+        // We don't know what object this OwnershipDescription belongs to, so we require
+        // Overall/Administer permissions.
         // CLI commands always use this check.
         throwIfMissingPermission(Jenkins.getActiveInstance(), Jenkins.ADMINISTER);
     }
 
-    private void throwIfMissingPermission(@Nonnull AccessControlled context, Permission permission) throws ObjectStreamException {
+    private void throwIfMissingPermission(@Nonnull AccessControlled context, Permission permission)
+            throws ObjectStreamException {
         try {
             context.checkPermission(permission);
         } catch (AccessDeniedException e) {
             final String name;
             if (context instanceof ModelObject) {
-                name = ((ModelObject)context).getDisplayName();
+                name = ((ModelObject) context).getDisplayName();
             } else {
                 name = context.toString();
             }
@@ -450,11 +484,12 @@ public class OwnershipDescription implements Serializable {
 
     /**
      * Check if ownership is enabled.
+     * 
      * @param descr Ownership description (can be {@code null})
      * @return True if the ownership is enabled
      * @since 0.1
      */
     public static boolean isEnabled(OwnershipDescription descr) {
         return descr != null && descr.ownershipEnabled;
-    }   
+    }
 }
