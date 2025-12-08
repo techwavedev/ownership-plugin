@@ -1,4 +1,4 @@
-FROM jenkins/jenkins:2.529-jdk21
+FROM jenkins/jenkins:2.532-jdk21
 
 # Switch to root to install dependencies if needed (optional)
 USER root
@@ -8,20 +8,28 @@ USER jenkins
 
 # Install dependencies required by the ownership plugin
 RUN jenkins-plugin-cli --plugins \
+    matrix-project \
     matrix-auth \
     font-awesome-api \
     mailer \
     apache-httpcomponents-client-4-api \
-    commons-lang3-api \
-    plugin-util-api \
+    display-url-api \
+    jackson2-api \
+    bouncycastle-api \
+    structs \
+    workflow-step-api \
     script-security \
+    workflow-api \
+    workflow-support \
+    scm-api \
     workflow-cps \
-    matrix-project \
-    caffeine-api \
-    ionicons-api
+    cloudbees-folder \
+    role-strategy \
+    authorize-project \
+    token-macro
 
 # Copy the built plugin into the plugins directory
-COPY --chown=jenkins:jenkins target/ownership.hpi /usr/share/jenkins/ref/plugins/ownership.hpi
+COPY --chown=jenkins:jenkins target/ownership-techwave.hpi /usr/share/jenkins/ref/plugins/ownership.hpi
 
 # Skip the setup wizard to get straight to testing
 ENV JAVA_OPTS="-Djenkins.install.runSetupWizard=false"

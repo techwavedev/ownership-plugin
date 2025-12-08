@@ -41,16 +41,21 @@ import org.jenkinsci.plugins.ownership.model.OwnershipHelperLocator;
 
 import javax.annotation.CheckForNull;
 
+import com.michelin.cio.hudson.plugins.rolestrategy.PermissionEntry;
+import com.michelin.cio.hudson.plugins.rolestrategy.AuthorizationType;
+
 /**
- * An abstract class for {@link RoleMacroExtension}s provided by the ownership plugin.
+ * An abstract class for {@link RoleMacroExtension}s provided by the ownership
+ * plugin.
+ * 
  * @author Oleg Nenashev
  * @since 0.1
  */
 public abstract class AbstractOwnershipRoleMacro extends RoleMacroExtension {
-    
-    public static final String NO_SID_SUFFIX="NoSid";
+
+    public static final String NO_SID_SUFFIX = "NoSid";
     protected static final String AUTHENTICATED_SID = "authenticated";
-    
+
     @Override
     @SuppressFBWarnings(value = "NM_METHOD_NAMING_CONVENTION", justification = "Part of other plugin API")
     public boolean IsApplicable(RoleType roleType) {
@@ -63,19 +68,28 @@ public abstract class AbstractOwnershipRoleMacro extends RoleMacroExtension {
                 return false;
         }
     }
-    
+
+    @Override
+    public boolean hasPermission(PermissionEntry entry,
+            hudson.security.Permission p, RoleType type, AccessControlled item, Macro macro) {
+        if (entry.getType() == AuthorizationType.USER) {
+            return hasPermission(entry.getSid(), p, type, item, macro);
+        }
+        return false;
+    }
+
     public static OwnershipDescription getOwnership(RoleType type, AccessControlled item) {
-        //TODO refactor the code to use OwnershipHelperLocator
-        switch(type) {
+        // TODO refactor the code to use OwnershipHelperLocator
+        switch (type) {
             case Project:
-                if (item instanceof Item) { 
+                if (item instanceof Item) {
                     IOwnershipHelper<AccessControlled> helper = OwnershipHelperLocator.locate(item);
                     return helper != null ? helper.getOwnershipDescription(item) : OwnershipDescription.DISABLED_DESCR;
                 }
                 break;
             case Slave:
                 if (item instanceof Computer) {
-                    Computer comp = (Computer)item;
+                    Computer comp = (Computer) item;
                     Node node = comp.getNode();
                     if (node != null) {
                         return NodeOwnerHelper.Instance.getOwnershipDescription(node);
@@ -83,25 +97,27 @@ public abstract class AbstractOwnershipRoleMacro extends RoleMacroExtension {
                 }
                 break;
             default:
-                //do nothing => Ownership is disabled
+                // do nothing => Ownership is disabled
         }
-        
+
         // Fallback to the disabled Ownership description
         return OwnershipDescription.DISABLED_DESCR;
     }
-    
+
     /**
      * Checks if a user has the permission defined for this macro.
-     * @param user User
-     * @param type Role type
-     * @param item Item, for which permissions are being checked
-     * @param macro Macro expression
-     * @param acceptSecondaryOwners {@code true} if secondary owners should be considered
+     * 
+     * @param user                  User
+     * @param type                  Role type
+     * @param item                  Item, for which permissions are being checked
+     * @param macro                 Macro expression
+     * @param acceptSecondaryOwners {@code true} if secondary owners should be
+     *                              considered
      * @return {@code true} if the macro provides a permission.
      *         Always {@code false} if the user is {@code null}.
      */
     public static boolean hasPermission(@CheckForNull User user, RoleType type, AccessControlled item,
-                                        Macro macro, boolean acceptSecondaryOwners) {
+            Macro macro, boolean acceptSecondaryOwners) {
         return user != null && getOwnership(type, item).isOwner(user, acceptSecondaryOwners);
     }
 }

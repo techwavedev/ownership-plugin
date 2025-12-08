@@ -1,0 +1,16 @@
+This PR introduces several critical fixes and improvements to revive the project maintenance:
+
+### 🛡️ Security & Build Fixes
+- **SpotBugs Violations**: Resolved visibility and null safety issues.
+- **Java Compatibility**: Downgraded target to Java 17 to match compiler configuration.
+- **POM**: Updated description to reflect Techwave security fork.
+
+### 🏗️ Infrastructure
+- **Docker**: Added `Dockerfile` for local testing with `jenkins-plugin-cli` dependency resolution.
+- **CI**: Added GitHub Actions workflow (`.github/workflows/ci.yml`) for continuous integration.
+
+### 📝 Documentation
+- **README.md**: Added prominent notice about the security fork status.
+- **CHANGELOG.md**: Updated with recent changes.
+
+This setup ensures the plugin can be built, tested, and maintained securely.

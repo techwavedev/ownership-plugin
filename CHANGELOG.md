@@ -8,7 +8,15 @@ dChangelog
 
 See [GitHub Releases](https://github.com/jenkinsci/ownership/releases).
 
-### 0.13.1 (Maintained by Techwave)
+### 0.14.1 (Maintained by Techwave)
+
+Release date: Dec 08, 2025
+
+* Fix: Renamed artifact to `ownership-techwave` to resolve security warnings.
+* Fix: Added missing `matrix-project` dependency.
+* Fix: Addressed XSS vulnerability in `HTMLFormatter`.
+
+### 0.14.0 (Maintained by Techwave)
 
 Release date: Dec 08, 2025
 
