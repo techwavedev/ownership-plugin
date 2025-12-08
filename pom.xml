@@ -12,7 +12,7 @@
     <version>0.13.1</version>
     <name>Job and Node ownership plugin</name>
     <packaging>hpi</packaging>
-    <description>Provides explicit ownership of jobs and nodes</description>
+    <description>Provides explicit ownership of jobs and nodes. (Security Fork)</description>
     <url>https://github.com/jenkinsci/ownership-plugin</url>
     
     <licenses>
