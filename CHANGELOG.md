@@ -15,6 +15,7 @@ Release date: Dec 08, 2025
 * Fix: Renamed artifact to `ownership-techwave` to resolve security warnings.
 * Fix: Added missing `matrix-project` dependency.
 * Fix: Addressed XSS vulnerability in `HTMLFormatter`.
+* Security: Fixed Bouncy Castle vulnerability (CVE-2024-30171) by upgrading bouncycastle-api to version 2.30.1.82-277.v70ca_0b_877184.
 * Security: Fixed Structs Plugin vulnerability (CVE-2024-39458) by upgrading to version 353.v261ea_40a_80fb_.
 * Maintenance: Merged Dependabot PR #10 (Dependency Group Update).
 * Maintenance: Migrated from Acegi Security to Spring Security (required for Jenkins 2.532+).
