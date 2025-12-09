@@ -8,7 +8,7 @@ dChangelog
 
 See [GitHub Releases](https://github.com/jenkinsci/ownership/releases).
 
-### 0.14.1 (Maintained by Techwave)
+### 0.14.3 (Maintained by Techwave)
 
 Release date: Dec 08, 2025
 
