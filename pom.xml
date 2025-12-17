@@ -3,7 +3,7 @@
     <parent>
         <groupId>org.jenkins-ci.plugins</groupId>
         <artifactId>plugin</artifactId>
-        <version>5.28</version>
+        <version>5.30</version>
         <relativePath />
     </parent>
     
@@ -79,7 +79,7 @@
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>structs</artifactId>
-            <version>353.v261ea_40a_80fb_</version>
+            <version>362.va_b_695ef4fdf9</version>
         </dependency>
         <!-- Fix for CVE-2024-30171 (Bouncy Castle Excessive Allocation) -->
         <dependency>
@@ -155,7 +155,7 @@
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>commons-lang3-api</artifactId>
-            <version>3.19.0-104.v12125f33a_255</version>
+            <version>3.20.0-109.ve43756e2d2b_4</version>
         </dependency>
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
@@ -194,7 +194,7 @@
         <dependency>
             <groupId>org.jenkins-ci.plugins.workflow</groupId>
             <artifactId>workflow-support</artifactId>
-            <version>989.va_20a_1a_57710a_</version>
+            <version>1010.vb_b_39488a_9841</version>
         </dependency>
     </dependencies>
    
