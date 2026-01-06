@@ -3,7 +3,7 @@
     <parent>
         <groupId>org.jenkins-ci.plugins</groupId>
         <artifactId>plugin</artifactId>
-        <version>5.28</version>
+        <version>5.2102.v5f5fe09fccf1</version>
         <relativePath />
     </parent>
     
@@ -155,7 +155,7 @@
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>commons-lang3-api</artifactId>
-            <version>3.19.0-104.v12125f33a_255</version>
+            <version>3.20.0-109.ve43756e2d2b_4</version>
         </dependency>
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
