@@ -3,7 +3,7 @@
     <parent>
         <groupId>org.jenkins-ci.plugins</groupId>
         <artifactId>plugin</artifactId>
-        <version>5.28</version>
+        <version>6.2128.v999f813cd6c3</version>
         <relativePath />
     </parent>
     
@@ -85,7 +85,7 @@
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>bouncycastle-api</artifactId>
-            <version>2.30.1.82-277.v70ca_0b_877184</version>
+            <version>2.30.1.83-282.v4a_7c457ea_a_ea_</version>
         </dependency>
         <dependency>
             <groupId>com.synopsys.arc.jenkinsci.plugins</groupId>
@@ -96,7 +96,7 @@
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>script-security</artifactId>
-            <version>1385.v7d2d9ec4d909</version>
+            <version>1397.v1f24fc08056e</version>
         </dependency>
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
@@ -130,7 +130,7 @@
         <dependency>
             <groupId>org.jenkins-ci.plugins</groupId>
             <artifactId>apache-httpcomponents-client-4-api</artifactId>
-            <version>4.5.14-269.vfa_2321039a_83</version>
+            <version>4.5.14-317.v0b_96564f5ec3</version>
         </dependency>
         <dependency>
             <groupId>org.jenkins-ci.plugins.workflow</groupId>
@@ -140,27 +140,27 @@
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>font-awesome-api</artifactId>
-            <version>7.1.0-882.v1dfb_771e3278</version>
+            <version>7.1.0-953.v011e4f2a_5413</version>
         </dependency>
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>caffeine-api</artifactId>
-            <version>3.2.3-194.v31a_b_f7a_b_5a_81</version>
+            <version>3.2.3-197.v8984f06b_4047</version>
         </dependency>
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>plugin-util-api</artifactId>
-            <version>6.1192.v30fe6e2837ff</version>
+            <version>6.1287.v1982e0636181</version>
         </dependency>
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>commons-lang3-api</artifactId>
-            <version>3.19.0-104.v12125f33a_255</version>
+            <version>3.20.0-113.v5fccb_8b_36427</version>
         </dependency>
         <dependency>
             <groupId>io.jenkins.plugins</groupId>
             <artifactId>ionicons-api</artifactId>
-            <version>94.vcc3065403257</version>
+            <version>103.v635c3c7d3de4</version>
         </dependency>
         
         <!-- Test framework -->
